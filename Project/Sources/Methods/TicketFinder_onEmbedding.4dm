@@ -35,5 +35,8 @@ $summary:=Replace string($summary; "{count}"; String(Form.tickets.length; "###,#
 $summary:=Replace string($summary; "{ms}"; String($elapsed; "###,###,##0"))
 Form.summary:=$summary
 
-Form.timings[Form.indexedSearch ? "indexed" : "scan"]:=$elapsed
+//OB SET(Form.timings; Form.indexedSearch ? "indexed" : "scan"; $elapsed)
+var $attr : Text:=Form.indexedSearch ? "indexed" : "scan"
+Form.timings[$attr]:=$elapsed
+//Form.timings[Form.indexedSearch ? "indexed" : "scan"]:=$elapsed
 TicketFinder_showTimings
